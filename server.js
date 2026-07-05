@@ -1,4 +1,4 @@
-﻿import express from "express";
+import express from "express";
 import dotenv from "dotenv";
 import cors from "cors";
 
@@ -44,23 +44,6 @@ app.post("/api/chat", async (req, res) => {
 
     const data = await apiRes.json();
 
-    const text =
-      data?.candidates?.[0]?.content?.parts?.map(p => p.text).join("") ||
-      "No response";
-
-    res.json({ text });
-
-  } catch (err) {
-    res.status(500).json({ error: err.message });
-  }
-});
-
-const PORT = process.env.PORT || 3000;
-app.listen(PORT, () => {
-  console.log("Wren server running on port", PORT);
-});
-    const data = await apiRes.json();
-
     if (!apiRes.ok) {
       return res.status(apiRes.status).json({
         error: data?.error?.message || "Gemini error",
@@ -81,5 +64,5 @@ app.listen(PORT, () => {
 
 const PORT = process.env.PORT || 3000;
 app.listen(PORT, () => {
-  console.log(`Listening on ${PORT}`);
+  console.log("Wren server running on port", PORT);
 });
